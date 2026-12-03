@@ -20,8 +20,8 @@ export class ParentCheckbox {
     this.#childElements = ids
       .split(/\s+/)
       .map((i) => document.getElementById(i))
-      .filter((e) => e instanceof HTMLInputElement);
-    !this.#childElements.length && console.warn('Missing child elements');
+      .filter((e): e is HTMLInputElement => e instanceof HTMLInputElement && e.type === 'checkbox');
+    this.#childElements.length || console.warn('Missing child elements');
     this.#initialize();
   }
 
@@ -40,7 +40,7 @@ export class ParentCheckbox {
   #initialize(): void {
     this.#controller = new AbortController();
     const { signal } = this.#controller;
-    this.#element.addEventListener('change', this.#onRootChange, { signal });
+    this.#element.addEventListener('change', this.#onParentChange, { signal });
 
     for (const child of this.#childElements) {
       child.addEventListener('change', this.#onChildChange, { signal });
@@ -51,21 +51,21 @@ export class ParentCheckbox {
   }
 
   #update(): void {
-    const isAllChecked = this.#childElements.every((c) => c.checked);
-    this.#element.checked = isAllChecked;
-    this.#element.indeterminate = !isAllChecked && this.#childElements.some((c) => c.checked);
+    const shouldCheck = this.#childElements.every((c) => c.checked);
+    this.#element.checked = shouldCheck;
+    this.#element.indeterminate = !shouldCheck && this.#childElements.some((c) => c.checked);
   }
 
-  #onRootChange = (): void => {
+  #onChildChange = (): void => {
+    this.#update();
+  };
+
+  #onParentChange = (): void => {
     this.#element.indeterminate = false;
     const isChecked = this.#element.checked;
 
     for (const child of this.#childElements) {
       child.checked = isChecked;
     }
-  };
-
-  #onChildChange = (): void => {
-    this.#update();
   };
 }
