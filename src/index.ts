@@ -5,7 +5,7 @@ export class ParentCheckbox {
   #isDestroyed = false;
 
   constructor(element: HTMLInputElement) {
-    if (!(element instanceof HTMLInputElement)) {
+    if (!(element instanceof HTMLInputElement) || element.type !== 'checkbox') {
       throw new TypeError('Invalid element');
     }
 
