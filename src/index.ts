@@ -5,7 +5,7 @@ export class ParentCheckbox {
   #isDestroyed = false;
 
   constructor(element: HTMLInputElement) {
-    if (!(element instanceof HTMLInputElement) || element.type !== 'checkbox') {
+    if (!this.#isValidParent(element)) {
       throw new TypeError('Invalid element');
     }
 
@@ -20,7 +20,7 @@ export class ParentCheckbox {
     this.#childElements = ids
       .split(/\s+/)
       .map((i) => document.getElementById(i))
-      .filter((e): e is HTMLInputElement => e instanceof HTMLInputElement && e.type === 'checkbox');
+      .filter(this.#isValidParent);
     this.#childElements.length || console.warn('Missing child elements');
     this.#initialize();
   }
@@ -68,4 +68,8 @@ export class ParentCheckbox {
       child.checked = isChecked;
     }
   };
+
+  #isValidParent(element: HTMLElement | null): element is HTMLInputElement {
+    return element instanceof HTMLInputElement && element.type === 'checkbox';
+  }
 }
