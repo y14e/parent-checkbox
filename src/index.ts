@@ -41,11 +41,7 @@ export class ParentCheckbox {
     this.#controller = new AbortController();
     const { signal } = this.#controller;
     this.#element.addEventListener('change', this.#onParentChange, { signal });
-
-    for (const child of this.#childElements) {
-      child.addEventListener('change', this.#onChildChange, { signal });
-    }
-
+    this.#childElements.map((e) => e.addEventListener('change', this.#onChildChange, { signal }));
     this.#update();
     this.#element.setAttribute('data-parent-checkbox-initialized', '');
   }
