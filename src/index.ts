@@ -16,10 +16,10 @@ export class ParentCheckbox {
 
     this.#element = element;
     const ids = element.getAttribute('aria-controls')?.trim() ?? '';
-    !ids && console.warn('Invalid aria-controls attribute');
+    ids || console.warn('Invalid aria-controls attribute');
     this.#childElements = ids
       .split(/\s+/)
-      .map((i) => document.getElementById(i))
+      .map((v) => document.getElementById(v))
       .filter(this.#isValidParent);
     this.#childElements.length || console.warn('Missing child elements');
     this.#initialize();
@@ -41,15 +41,19 @@ export class ParentCheckbox {
     this.#controller = new AbortController();
     const { signal } = this.#controller;
     this.#element.addEventListener('change', this.#onParentChange, { signal });
-    this.#childElements.map((e) => e.addEventListener('change', this.#onChildChange, { signal }));
+
+    for (const child of this.#childElements) {
+      child.addEventListener('change', this.#onChildChange, { signal });
+    }
+
     this.#update();
     this.#element.setAttribute('data-parent-checkbox-initialized', '');
   }
 
   #update(): void {
-    const shouldCheck = this.#childElements.every((c) => c.checked);
+    const shouldCheck = this.#childElements.every((v) => v.checked);
     this.#element.checked = shouldCheck;
-    this.#element.indeterminate = !shouldCheck && this.#childElements.some((c) => c.checked);
+    this.#element.indeterminate = !shouldCheck && this.#childElements.some((v) => v.checked);
   }
 
   #onChildChange = (): void => {
