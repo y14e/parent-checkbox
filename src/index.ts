@@ -69,7 +69,7 @@ export class ParentCheckbox {
     }
   };
 
-  #isValidParent(element: HTMLElement | null): element is HTMLInputElement {
-    return element instanceof HTMLInputElement && element.type === 'checkbox';
+  #isValidParent(parent: HTMLElement | null): parent is HTMLInputElement {
+    return parent instanceof HTMLInputElement && parent.type === 'checkbox';
   }
 }
