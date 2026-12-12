@@ -52,8 +52,10 @@ export class ParentCheckbox {
 
   #update(): void {
     const shouldCheck = this.#childElements.every((v) => v.checked);
-    this.#element.checked = shouldCheck;
-    this.#element.indeterminate = !shouldCheck && this.#childElements.some((v) => v.checked);
+    Object.assign(this.#element, {
+      checked: shouldCheck,
+      indeterminate: !shouldCheck && this.#childElements.some((v) => v.checked),
+    });
   }
 
   #onChildChange = (): void => {

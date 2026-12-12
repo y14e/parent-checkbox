@@ -1,6 +1,6 @@
 {
   "name": "@y14e/parent-checkbox",
-  "version": "1.0.24",
+  "version": "1.0.25",
   "description": "WAI-ARIA compliant checkbox (mixed) pattern implementation in TypeScript",
   "keywords": [
     "a11y",
