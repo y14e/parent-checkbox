@@ -15,12 +15,7 @@ export class ParentCheckbox {
     }
 
     this.#element = element;
-    const ids = element.getAttribute('aria-controls')?.trim() ?? '';
-    ids || console.warn('Invalid aria-controls attribute');
-    this.#childElements = ids
-      .split(/\s+/)
-      .map((v) => document.getElementById(v))
-      .filter(this.#isCheckbox);
+    this.#childElements = (element.ariaControlsElements ?? []).filter(this.#isCheckbox);
     this.#childElements.length || console.warn('Missing child elements');
     this.#initialize();
   }
@@ -71,7 +66,7 @@ export class ParentCheckbox {
     }
   };
 
-  #isCheckbox(element: HTMLElement | null): element is HTMLInputElement {
+  #isCheckbox(element: Element | null): element is HTMLInputElement {
     return element instanceof HTMLInputElement && element.type === 'checkbox';
   }
 }
